@@ -157,7 +157,7 @@ function table(p,hex,porch){ // brightness in the photo -> painted colour
  for(let L=0;L<256;L++){let s=(lin(L)/r)**p.g*p.k;if(porch)s=.06+s*.94;
   for(let j=0;j<3;j++){let v=c[j]*s;if(v>.8)v=.8+.2*(1-Math.exp(-(v-.8)/.2));t[L*3+j]=enc(v)}}
  return t}
-function draw(){raf=0;if(!base||ed)return;
+function draw(){raf=0;if(!base||!out||ed)return;
  const d=out.data,b=base.data;d.set(b);
  if(!peek)for(const i of IDS){const h=st.c[i];if(!h)continue;
   const {at,w,po}=list[i],P=views[st.view].p[i];if(!P||!at.length)continue;const A=table(P,h,0),B=table(P,h,1);
